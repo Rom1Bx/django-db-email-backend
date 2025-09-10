@@ -23,3 +23,18 @@ INSTALLED_APPS = [
 
 EMAIL_BACKEND = 'db_email_backend.backend.DBEmailBackend'
 ```
+
+You can also configure a list of emails that will receive the real emails via doing this in your settings.py:
+```python
+# List of email addresses that should bypass the database 
+# and be sent using the real email backend (default: [])
+DB_EMAIL_BACKEND_BYPASS_EMAILS = [
+    'admin@yoursite.com',
+    'urgent@yoursite.com',
+    'notifications@yoursite.com',
+]
+
+# The real email backend to use for bypass emails 
+# (default: 'django.core.mail.backends.smtp.EmailBackend')
+DB_EMAIL_BACKEND_REAL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+```
